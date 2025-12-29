@@ -808,6 +808,7 @@
             transition: var(--transition);
             position: relative;
             border: 1px solid rgba(233, 30, 99, 0.1);
+            cursor: pointer;
         }
 
         .best-seller-card:hover {
@@ -967,6 +968,7 @@
             transition: var(--transition);
             position: relative;
             border: 1px solid rgba(233, 30, 99, 0.1);
+            cursor: pointer;
         }
 
         .perfume-card:hover {
@@ -1629,6 +1631,445 @@
             color: var(--white);
         }
 
+        /* Reviews Section Styles */
+        .reviews-section {
+            background-color: var(--white);
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .reviews-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .reviews-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .add-review-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(233, 30, 99, 0.1);
+        }
+
+        .add-review-card h3 {
+            color: var(--primary-rose);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .rating-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 5px;
+            font-size: 24px;
+            color: var(--accent-gold);
+        }
+
+        .star-rating i {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .star-rating i:hover,
+        .star-rating i.active {
+            transform: scale(1.1);
+        }
+
+        .star-rating i.active {
+            color: var(--accent-gold);
+        }
+
+        .reviews-grid {
+            flex: 2;
+            min-width: 300px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(233, 30, 99, 0.1);
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(233, 30, 99, 0.1);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reviewer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-rose), var(--accent-purple));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .review-date {
+            font-size: 12px;
+            color: var(--text-dark);
+            opacity: 0.7;
+        }
+
+        .review-rating {
+            display: flex;
+            gap: 2px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .add-review-card .form-group {
+            margin-bottom: 15px;
+        }
+
+        .add-review-card input,
+        .add-review-card textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 30px;
+            font-size: 14px;
+            transition: var(--transition);
+            text-align: right;
+            font-family: 'Tajawal', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .add-review-card textarea {
+            min-height: 100px;
+            resize: vertical;
+            border-radius: 12px;
+        }
+
+        .add-review-card input:focus,
+        .add-review-card textarea:focus {
+            border-color: var(--primary-rose);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(233, 30, 99, 0.2);
+        }
+
+        .add-review-card .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Product Detail Modal Styles */
+        .product-detail-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .product-detail-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .product-detail-container {
+            background: linear-gradient(135deg, var(--white) 0%, #fff9fb 100%);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(233, 30, 99, 0.3);
+            transform: scale(0.8);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-detail-modal.active .product-detail-container {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .product-detail-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(233, 30, 99, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-detail-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-rose);
+            margin: 0;
+        }
+
+        .close-product-detail {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .close-product-detail:hover {
+            color: var(--primary-rose);
+            background-color: rgba(233, 30, 99, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .product-detail-content {
+            display: flex;
+            flex-direction: row;
+            padding: 30px;
+            gap: 30px;
+        }
+
+        .product-detail-image {
+            flex: 1;
+            max-width: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.15);
+        }
+
+        .product-detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-detail-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-detail-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-detail-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-rose);
+            margin-bottom: 15px;
+        }
+
+        .product-detail-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-rose);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .product-detail-price .currency {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-left: 5px;
+        }
+
+        .product-detail-description {
+            margin-bottom: 25px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            font-size: 16px;
+            border-right: 3px solid var(--primary-rose);
+            padding-right: 15px;
+            white-space: pre-line;
+        }
+
+        .product-detail-details {
+            margin-bottom: 25px;
+        }
+
+        .product-detail-details h4 {
+            font-size: 18px;
+            color: var(--primary-rose);
+            margin-bottom: 10px;
+        }
+
+        .product-detail-details ul {
+            list-style-type: none;
+            padding-right: 15px;
+        }
+
+        .product-detail-details li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-right: 20px;
+        }
+
+        .product-detail-details li::before {
+            content: '•';
+            position: absolute;
+            right: 0;
+            color: var(--primary-rose);
+            font-weight: bold;
+        }
+
+        .product-detail-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: auto;
+        }
+
+        .product-detail-quantity {
+            display: flex;
+            align-items: center;
+            border: 1px solid rgba(233, 30, 99, 0.3);
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(233, 30, 99, 0.1);
+            border: none;
+            color: var(--primary-rose);
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-rose);
+            color: var(--white);
+        }
+
+        .quantity-input {
+            width: 50px;
+            height: 40px;
+            border: none;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .add-to-cart-detail-btn {
+            flex: 1;
+            padding: 12px 20px;
+            background: linear-gradient(45deg, var(--primary-rose), var(--accent-purple));
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(233, 30, 99, 0.3);
+        }
+
+        .add-to-cart-detail-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: right 0.5s;
+        }
+
+        .add-to-cart-detail-btn:hover::before {
+            right: 100%;
+        }
+
+        .add-to-cart-detail-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(233, 30, 99, 0.4);
+        }
+
+        .add-to-cart-detail-btn i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .add-to-cart-detail-btn:hover i {
+            transform: translateX(-3px);
+        }
+
         @media (min-width: 769px) {
             /* Desktop styles remain as above */
         }
@@ -1731,6 +2172,28 @@
             
             .music-info {
                 display: none;
+            }
+
+            .reviews-container {
+                flex-direction: column;
+            }
+            
+            .add-review-card {
+                min-width: 100%;
+            }
+            
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-detail-content {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            .product-detail-image {
+                max-width: 100%;
+                max-height: 300px;
             }
         }
 
@@ -1863,6 +2326,18 @@
             .music-toggle i {
                 font-size: 16px;
             }
+
+            .product-detail-name {
+                font-size: 22px;
+            }
+            
+            .product-detail-price {
+                font-size: 20px;
+            }
+            
+            .product-detail-description {
+                font-size: 14px;
+            }
         }
 
         @media (max-width: 400px) {
@@ -1922,7 +2397,7 @@
 </head>
 <body>
     <!-- Background Music -->
-    <audio id="backgroundMusic" loop autoplay>
+    <audio id="backgroundMusic" loop>
         <source src="ssss.mp3" type="audio/mpeg">
         Your browser does not support audio element.
     </audio>
@@ -1930,7 +2405,7 @@
     <!-- Music Player -->
     <div class="music-player">
         <button class="music-toggle" id="musicToggle">
-            <i class="fas fa-pause" id="musicIcon"></i>
+            <i class="fas fa-play" id="musicIcon"></i>
         </button>
         <div class="music-info">موسيقى خلفية</div>
     </div>
@@ -1948,6 +2423,7 @@
                 <li><a href="#home" class="nav-link">الرئيسية</a></li>
                 <li><a href="#bestSellers" class="nav-link">الأكثر مبيعاً</a></li>
                 <li><a href="#perfumes" class="nav-link">العطور</a></li>
+                <li><a href="#reviews" class="nav-link">آراء العملاء</a></li>
                 <li><a href="#contact" class="nav-link">اتصل بنا</a></li>
             </ul>
         </nav>
@@ -1958,7 +2434,7 @@
     <!-- Video Intro Overlay -->
     <div class="video-intro" id="videoIntro">
         <div class="video-container">
-            <video class="intro-video" id="introVideo" autoplay muted playsinline>
+            <video class="intro-video" id="introVideo" muted playsinline>
                 <source src="Blender Christian Dior Lipstick 3D Motion graphic Animation (1).mp4" type="video/mp4">
                 Your browser does not support video tag.
             </video>
@@ -1993,7 +2469,7 @@
                         <span><i class="fas fa-shipping-fast"></i>توصيل لجميع مدن المملكة المغربية ب DH 20</span>
                     </div>
                     <div class="header-top-right">
-                        <a href="tel:+212605679588"><i class="fas fa-phone"></i> +212 605-679588</a>
+                        <a href=""><i class="fas fa-phone"></i> +212 605-679588</a>
                         <a href="https://www.instagram.com/anaqati_derm?igsh=NDBvNXQ5aDV4YWhx&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i> @ANAQATI</a>
                     </div>
                 </div>
@@ -2012,6 +2488,7 @@
                         <li class="active"><a href="#home">الرئيسية</a></li>
                         <li><a href="#bestSellers">الأكثر مبيعاً</a></li>
                         <li><a href="#perfumes">العطور</a></li>
+                        <li><a href="#reviews">آراء العملاء</a></li>
                         <li><a href="#contact">اتصل بنا</a></li>
                     </ul>
                 </nav>
@@ -2047,7 +2524,7 @@
 
         <!-- Hero Section -->
         <section class="hero" id="home">
-            <video class="hero-video" id="heroVideo" autoplay muted loop playsinline>
+            <video class="hero-video" id="heroVideo" muted loop playsinline>
                 <source src="https://assets.mixkit.co/videos/preview/mixkit-elegant-female-model-posing-for-a-photoshoot-39880-large.mp4" type="video/mp4">
             </video>
             <div class="hero-overlay"></div>
@@ -2094,6 +2571,44 @@
             </div>
         </section>
 
+        <!-- Reviews Section -->
+        <section class="reviews-section" id="reviews">
+            <div class="container">
+                <div class="section-title">
+                    <h2>آراء العملاء</h2>
+                </div>
+                
+                <div class="reviews-container">
+                    <!-- Add Review Form -->
+                    <div class="add-review-card">
+                        <h3>شاركي رأيك</h3>
+                        <div class="rating-input">
+                            <span>تقييمك:</span>
+                            <div class="star-rating" id="starRating">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="reviewerName" placeholder="اسمك">
+                        </div>
+                        <div class="form-group">
+                            <textarea id="reviewText" placeholder="شاركي تجربتك مع منتجاتنا..."></textarea>
+                        </div>
+                        <button class="btn" id="submitReview">إرسال التقييم</button>
+                    </div>
+                    
+                    <!-- Reviews Display -->
+                    <div class="reviews-grid" id="reviewsGrid">
+                        <!-- Reviews will be inserted here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Contact Section -->
         <section class="contact-section" id="contact">
             <div class="container">
@@ -2106,8 +2621,8 @@
                             <i class="fas fa-phone"></i>
                         </div>
                         <div class="contact-label">الهاتف</div>
-                        <div class="contact-value">+212 605-679588</div>
-                        <a href="https://wa.me/+212605679588" target="_blank" style="font-size: 14px; margin-top: 5px; color: var(--primary-rose);">تواصلي عبر واتساب</a>
+                        <div class="contact-value">0705374527</div>
+                        <a href="https://wa.me/+2120705374527" target="_blank" style="font-size: 14px; margin-top: 5px; color: var(--primary-rose);">تواصلي عبر واتساب</a>
                     </div>
                     
                     <!-- Instagram Card -->
@@ -2131,7 +2646,7 @@
                     </div>
                 </div>
                 
-                <a href="https://wa.me/+212605679588" class="btn" target="_blank">
+                <a href="https://wa.me/+2120705374527" class="btn" target="_blank">
                     <i class="fab fa-whatsapp" style="margin-left: 10px;"></i>
                     اطلبي عبر واتساب
                 </a>
@@ -2186,6 +2701,46 @@
             <p>شكراً لطلبك. لقد استلمنا طلبك وسنتواصل معك قريباً لتأكيد تفاصيل التوصيل.</p>
             <button class="btn" id="continueShoppingBtn">متابعة التسوق</button>
         </div>
+
+        <!-- Product Detail Modal -->
+        <div class="product-detail-modal" id="productDetailModal">
+            <div class="product-detail-container">
+                <div class="product-detail-header">
+                    <h3 class="product-detail-title">تفاصيل المنتج</h3>
+                    <button class="close-product-detail" id="closeProductDetail">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="product-detail-content">
+                    <div class="product-detail-image">
+                        <img id="detailImage" src="" alt="">
+                    </div>
+                    <div class="product-detail-info">
+                        <h2 class="product-detail-name" id="detailName"></h2>
+                        <div class="product-detail-price">
+                            <span class="currency">درهم</span>
+                            <span id="detailPrice"></span>
+                        </div>
+                        <div class="product-detail-description" id="detailDescription"></div>
+                        <div class="product-detail-details">
+                            <h4>المميزات:</h4>
+                            <ul id="detailFeatures"></ul>
+                        </div>
+                        <div class="product-detail-actions">
+                            <div class="product-detail-quantity">
+                                <button class="quantity-btn" id="decreaseQuantity">-</button>
+                                <input type="number" class="quantity-input" id="quantityInput" value="1" min="1" max="10">
+                                <button class="quantity-btn" id="increaseQuantity">+</button>
+                            </div>
+                            <button class="add-to-cart-detail-btn" id="addToCartDetailBtn">
+                                <i class="fas fa-shopping-cart"></i>
+                                أضيفي إلى السلة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <footer>
@@ -2218,6 +2773,7 @@
         const musicIcon = document.getElementById('musicIcon');
         let isMusicPlaying = false;
         let musicInitialized = false;
+        let isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
         
         // Shopping cart elements
         const cartIcon = document.getElementById('cartIcon');
@@ -2241,10 +2797,31 @@
         const continueShoppingBtn = document.getElementById('continueShoppingBtn');
         const continueShoppingBtn2 = document.getElementById('continueShoppingBtn2');
 
+        // Reviews elements
+        const reviewsGrid = document.getElementById('reviewsGrid');
+        const submitReviewBtn = document.getElementById('submitReview');
+        const reviewerNameInput = document.getElementById('reviewerName');
+        const reviewTextInput = document.getElementById('reviewText');
+        const starRating = document.getElementById('starRating');
+        const stars = starRating.querySelectorAll('i');
+
+        // Product detail modal elements
+        const productDetailModal = document.getElementById('productDetailModal');
+        const closeProductDetail = document.getElementById('closeProductDetail');
+        const detailImage = document.getElementById('detailImage');
+        const detailName = document.getElementById('detailName');
+        const detailPrice = document.getElementById('detailPrice');
+        const detailDescription = document.getElementById('detailDescription');
+        const detailFeatures = document.getElementById('detailFeatures');
+        const quantityInput = document.getElementById('quantityInput');
+        const decreaseQuantity = document.getElementById('decreaseQuantity');
+        const increaseQuantity = document.getElementById('increaseQuantity');
+        const addToCartDetailBtn = document.getElementById('addToCartDetailBtn');
+
         // Shopping cart data
         let cart = JSON.parse(localStorage.getItem('voraxCart')) || [];
         
-        // Perfume data with sales data
+        // Perfume data with sales data and descriptions
         const perfumes = [
             { 
                 id: 1,
@@ -2253,16 +2830,99 @@
                 price: 120,
                 image: 'anaqati1.jpg',
                 sales: 85,
-                category: 'women'
+                category: 'women',
+                description: `⸻
+
+✨ ماسك اللبان الذكر
+
+ماسك طبيعي غني بخلاصة اللبان الذكر، يساعد على تنقية البشرة وتجديدها بعمق.
+يساهم في شدّ البشرة ومنحها مظهرًا أكثر نعومة وإشراقة، كما يساعد على توحيد لون البشرة وتحسين ملمسها مع الاستعمال المنتظم.
+
+المميزات:
+    •	ينقّي البشرة بعمق
+    •	يساعد على شدّ البشرة
+    •	يمنح نعومة وإشراقة طبيعية
+    •	يساهم في توحيد لون البشرة
+    •	مناسب لمختلف أنواع البشرة
+
+طريقة الاستعمال:
+يُوضع على بشرة نظيفة، يُترك من 10 إلى 15 دقيقة ثم يُشطف بالماء الفاتر.
+
+⸻
+
+🌿 مقشّر (غوماج) اللبان الذكر
+
+مقشّر لطيف باللبان الذكر يساعد على إزالة الخلايا الميتة وتنظيف المسام.
+يُنعّم البشرة ويمنحها نضارة فورية، كما يهيّئها لامتصاص أفضل لمنتجات العناية اللاحقة.
+
+المميزات:
+    •	يزيل الخلايا الميتة بلطف
+    •	ينقّي المسام
+    •	يمنح نعومة ونضارة فورية
+    •	يحسّن ملمس البشرة
+    •	مناسب للاستعمال المنتظم
+
+طريقة الاستعمال:
+يُدلّك بلطف على بشرة رطبة بحركات دائرية ثم يُشطف بالماء.`,
+                features: [
+                    'ينقّي البشرة بعمق',
+                    'يساعد على شدّ البشرة',
+                    'يمنح نعومة وإشراقة طبيعية',
+                    'يساهم في توحيد لون البشرة',
+                    'مناسب لمختلف أنواع البشرة',
+                    'يزيل الخلايا الميتة بلطف',
+                    'ينقّي المسام',
+                    'يمنح نعومة ونضارة فورية',
+                    'يحسّن ملمس البشرة',
+                    'مناسب للاستعمال المنتظم'
+                ]
             },
             { 
                 id: 2,
-                name: 'JOUCEUR INTIME', 
+                name: 'PACK INTIME', 
                 details: '',
                 price: 199,
                 image: 'anaqati2.jpg',
                 sales: 92,
-                category: 'women'
+                category: 'women',
+                description:`🧴 وصف جلّ العناية بالمنطقة الحسّاسة
+
+جلّ لطيف مخصّص للعناية اليومية بالمنطقة الحسّاسة، ينظّف بلطف دون التسبّب في الجفاف أو التهيّج.
+يساعد على الحفاظ على التوازن الطبيعي، ويمنح إحساسًا بالنظافة والانتعاش يدوم طويلًا.
+تركيبته الخفيفة مناسبة للاستعمال اليومي وتراعي حساسية البشرة.
+
+المميزات:
+    •	تنظيف لطيف وآمن
+    •	يحافظ على التوازن الطبيعي
+    •	يخفّف الشعور بعدم الراحة
+    •	مناسب للاستعمال اليومي
+    •	يمنح انتعاشًا ونظافة طويلة الأمد
+
+طريقة الاستعمال:
+يُستعمل خارجيًا فقط، توضع كمية صغيرة مع الماء ثم يُشطف جيدًا.
+
+
+✨ وصف سيروم مُفتّح ومُوحِّد للّون
+
+سيروم مُركّز يساعد على توحيد لون البشرة ومنحها إشراقة طبيعية.
+يساهم في تقليل مظهر التصبّغات والبقع الداكنة مع الاستعمال المنتظم، ويترك البشرة ناعمة ومشرقة.
+تركيبته سريعة الامتصاص وخفيفة على البشرة، مناسبة لمختلف أنواع البشرة.
+
+المميزات:
+    •	يساعد على تفتيح وتوحيد لون البشرة
+    •	يقلّل مظهر البقع الداكنة
+    •	يمنح إشراقة ونضارة
+    •	قوام خفيف وسريع الامتصاص
+    •	مناسب للاستعمال اليومي
+
+طريقة الاستعمال:
+تُوضع بضع قطرات على بشرة نظيفة وجافة، مع التدليك بلطف حتى الامتصاص.`,
+                features: [
+                    'يوازن درجة حموضة المنطقة الحساسة',
+                    'يمنح شعوراً بالانتعاش',
+                    'خالي من المواد الكيميائية القاسية',
+                    'مثالي للاستخدام اليومي'
+                ]
             },
             { 
                 id: 3,
@@ -2271,70 +2931,216 @@
                 price: 120,
                 image: 'anaqati3.jpg',
                 sales: 78,
-                category: 'women'
+                category: 'women',
+                description: `✨ سيروم العناية بالتشققات الجلدية (علامات التمدّد)
+
+سيروم مُركّز يساعد على تقليل مظهر التشققات الجلدية وتحسين مرونة البشرة.
+يعمل على ترطيب البشرة بعمق وتغذيتها، مما يساهم في جعلها أكثر نعومة وتماسكًا، ومع الاستعمال المنتظم يساعد على توحيد مظهر الجلد وتحسين ملمسه.
+
+المميزات:
+    •	يساعد على تقليل مظهر علامات التمدّد
+    •	يعزّز مرونة البشرة
+    •	يرطّب ويغذّي بعمق
+    •	يحسّن ملمس البشرة ومظهرها
+    •	مناسب لمختلف أنواع البشرة
+
+طريقة الاستعمال:
+يُوضع السيروم على المنطقة المراد العناية بها، مع التدليك بلطف بحركات دائرية حتى الامتصاص. يُستعمل بانتظام للحصول على أفضل النتائج.`,
+                features: [
+                    'يقلل من مظهر علامات التمدد',
+                    'يحارب السيلوليت بفعالية',
+                    'يعزز إنتاج الكولاجين الطبيعي',
+                    'يحسن مرونة الجلد'
+                ]
             },
             { 
                 id: 4,
-                name: ' GOMMAGE LOBAN DAKAR + BLUSH LIQUIDE', 
+                name: 'PACK GOMMAGE LOBAN DAKAR + BLUSH LIQUIDE', 
                 details: '200g + 10g',
                 price: 200 ,
                 image: 'anaqati4.jpg',
                 sales: 78,
-                category: 'women'
+                category: 'women',
+                description: `⸻
+
+✨ ماسك اللبان الذكر
+
+ماسك طبيعي غني بخلاصة اللبان الذكر، يساعد على تنقية البشرة وتجديدها بعمق.
+يساهم في شدّ البشرة ومنحها مظهرًا أكثر نعومة وإشراقة، كما يساعد على توحيد لون البشرة وتحسين ملمسها مع الاستعمال المنتظم.
+
+المميزات:
+    •	ينقّي البشرة بعمق
+    •	يساعد على شدّ البشرة
+    •	يمنح نعومة وإشراقة طبيعية
+    •	يساهم في توحيد لون البشرة
+    •	مناسب لمختلف أنواع البشرة
+
+طريقة الاستعمال:
+يُوضع على بشرة نظيفة، يُترك من 10 إلى 15 دقيقة ثم يُشطف بالماء الفاتر.
+
+⸻
+
+🌿 مقشّر (غوماج) اللبان الذكر
+
+مقشّر لطيف باللبان الذكر يساعد على إزالة الخلايا الميتة وتنظيف المسام.
+يُنعّم البشرة ويمنحها نضارة فورية، كما يهيّئها لامتصاص أفضل لمنتجات العناية اللاحقة.
+
+المميزات:
+    •	يزيل الخلايا الميتة بلطف
+    •	ينقّي المسام
+    •	يمنح نعومة ونضارة فورية
+    •	يحسّن ملمس البشرة
+    •	مناسب للاستعمال المنتظم
+
+طريقة الاستعمال:
+يُدلّك بلطف على بشرة رطبة بحركات دائرية ثم يُشطف بالماء.
+
+ملاحظة ‼️ مهمة لخديتي ديال 200g هيا فين كيتعطاك لblush اماً ادا خديتي ديال 100g مغاديش تخدها`,
+                features: [
+                    'مجموعة متكاملة للعناية بالبشرة',
+                    'يقشر وينعم البشرة',
+                    'يمنح لوناً طبيعياً مشرقاً للخدين',
+                    'قيمة ممتازة مقابل السعر'
+                ]
             },
             { 
                 id: 5,
-                name: 'Versace Bright Crystal', 
+                name: ' PACK HAIR REMOVAL', 
                 details: '',
                 price: 199,
                 image: 'anaqati5.jpg',
                 sales: 71,
-                category: 'women'
+                category: 'women',
+                description: `تركيبة فعّالة تزيل الشعر في دقيقة واحدة فقط، بسهولة ودون مجهود.
+تعمل بسرعة على التخلص من الشعر غير المرغوب فيه، وتترك البشرة ناعمة وملساء من أول استعمال.
+
+⸻
+
+🌿 منتج العناية بعد إزالة الشعر
+
+منتج مخصّص لما بعد إزالة الشعر، يساعد على إبطاء نمو الشعر ويجعل ظهوره أبطأ مع كل استعمال.
+ومع الاستعمال المنتظم، يساهم في تقليل كثافة الشعر بشكل ملحوظ، ليصبح أضعف وأقل ظهورًا مع الوقت، مع الحفاظ على نعومة وراحة البشرة.`,
+                features: [
+                    'رائحة منعشة زهرية',
+                    'يدوم طويلاً على البشرة',
+                    'مثالي للاستخدام اليومي',
+                    'تغليف أنيق ومثالي كهدية'
+                ]
             }
         ];
 
-        // Enhanced Audio Autoplay Function - Starts with intro
+        // Reviews data
+        let selectedRating = 0;
+        let reviews = JSON.parse(localStorage.getItem('voraxReviews')) || [
+            {
+                id: 1,
+                name: 'فاطمة الزهراء',
+                rating: 5,
+                date: '2024/04/15',
+                text: 'منتجات رائعة وذات جودة عالية. أنا سعيدة جداً بشرائي وأوصي به بشدة. رائحة العطر تدوم طويلاً وتترك انطباعاً رائعاً.'
+            },
+            {
+                id: 2,
+                name: 'سارة أحمد',
+                rating: 4,
+                date: '2024/04/10',
+                text: 'خدمة ممتازة وتوصيل سريع. العطر جميل جداً لكن كنت أتمنى أن تكون العبوة أفضل. بشكل عام تجربة جيدة.'
+            },
+            {
+                id: 3,
+                name: 'مريم العلي',
+                rating: 5,
+                date: '2024/04/05',
+                text: 'لقد اشتريت عطر GOMMAGE LOBAN DAKAR وهو رائع جداً! رائحته فريدة من نوعها وثبت لي طوال اليوم. بالتأكيد سأطلب مرة أخرى.'
+            }
+        ];
+
+        // Current product for detail view
+        let currentProduct = null;
+
+        // iOS Compatible Video and Audio Initialization
+        function initializeMediaForIOS() {
+            // Remove autoplay attribute for iOS to avoid conflicts
+            if (isIOS) {
+                console.log("iOS device detected - adjusting media playback");
+                
+                // Remove autoplay from video elements
+                introVideo.removeAttribute('autoplay');
+                heroVideo.removeAttribute('autoplay');
+                
+                // For iOS, we need to manually handle video playback
+                // Add playsinline attribute (already there) to prevent fullscreen
+                introVideo.setAttribute('playsinline', '');
+                heroVideo.setAttribute('playsinline', '');
+                
+                // Add webkit-playsinline for older iOS
+                introVideo.setAttribute('webkit-playsinline', '');
+                heroVideo.setAttribute('webkit-playsinline', '');
+                
+                // Remove autoplay from audio
+                backgroundMusic.removeAttribute('autoplay');
+                
+                // Change initial music icon to play (not pause)
+                musicIcon.className = 'fas fa-play';
+                
+                // Show hint for iOS users
+                setTimeout(() => {
+                    showNotification('لبدء الموسيقى والفيديو، انقري على أي مكان في الصفحة', 'info');
+                }, 3000);
+            }
+            
+            // Try to play videos when user interacts
+            document.addEventListener('click', handleFirstUserInteraction, { once: true });
+            document.addEventListener('touchstart', handleFirstUserInteraction, { once: true });
+            document.addEventListener('scroll', handleFirstUserInteraction, { once: true });
+        }
+
+        // Handle first user interaction (critical for iOS)
+        function handleFirstUserInteraction() {
+            console.log("User interaction detected - starting media playback");
+            
+            // Play intro video for all devices
+            playVideoWithFallback(introVideo);
+            
+            // Try to play background music
+            attemptMusicAutoplay();
+            
+            // Remove event listeners to prevent multiple triggers
+            document.removeEventListener('click', handleFirstUserInteraction);
+            document.removeEventListener('touchstart', handleFirstUserInteraction);
+            document.removeEventListener('scroll', handleFirstUserInteraction);
+        }
+
+        // Safe video playback with fallback
+        function playVideoWithFallback(videoElement) {
+            const playPromise = videoElement.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    console.log(`Video ${videoElement.id} started successfully`);
+                }).catch(error => {
+                    console.log(`Video ${videoElement.id} play prevented:`, error);
+                    
+                    // For iOS, mute and try again
+                    if (isIOS) {
+                        videoElement.muted = true;
+                        videoElement.play().then(() => {
+                            console.log(`Video ${videoElement.id} started muted on iOS`);
+                        }).catch(e => {
+                            console.log(`Video ${videoElement.id} still failed:`, e);
+                        });
+                    }
+                });
+            }
+        }
+
+        // Enhanced Audio Autoplay Function
         function initializeAudioAutoplay() {
             // Set initial volume
             backgroundMusic.volume = 0.3;
             
-            // Try to autoplay immediately when page loads (with the intro)
-            attemptAutoplay();
-            
-            // Also try when the video intro starts
-            introVideo.addEventListener('play', function() {
-                if (!musicInitialized) {
-                    attemptAutoplay();
-                }
-            });
-            
-            // Music toggle button functionality
-            musicToggle.addEventListener('click', () => {
-                if (!musicInitialized) {
-                    attemptAutoplay();
-                } else {
-                    // Music has been initialized, just toggle play/pause
-                    if (isMusicPlaying) {
-                        backgroundMusic.pause();
-                        musicIcon.className = 'fas fa-play';
-                    } else {
-                        const playPromise = backgroundMusic.play();
-                        
-                        if (playPromise !== undefined) {
-                            playPromise.then(_ => {
-                                // Audio started playing successfully
-                            })
-                            .catch(error => {
-                                console.log("Play was prevented:", error);
-                            });
-                        }
-                        
-                        musicIcon.className = 'fas fa-pause';
-                    }
-                    
-                    isMusicPlaying = !isMusicPlaying;
-                }
-            });
+            // Add click handler for music toggle
+            musicToggle.addEventListener('click', toggleMusic);
             
             // Handle when music ends (for looping)
             backgroundMusic.addEventListener('ended', () => {
@@ -2355,26 +3161,18 @@
                 musicIcon.className = 'fas fa-play';
             });
             
-            // Try autoplay when user interacts with the page (fallback for browsers that block autoplay)
-            const userInteractionEvents = ['click', 'touchstart', 'keydown'];
-            userInteractionEvents.forEach(event => {
-                document.addEventListener(event, function initAudioOnFirstInteraction() {
-                    if (!musicInitialized) {
-                        attemptAutoplay();
-                        // Remove listeners after first successful interaction
-                        userInteractionEvents.forEach(e => {
-                            document.removeEventListener(e, initAudioOnFirstInteraction);
-                        });
-                    }
-                }, { once: true });
-            });
+            // For non-iOS devices, try autoplay immediately
+            if (!isIOS) {
+                setTimeout(() => {
+                    attemptMusicAutoplay();
+                }, 1000);
+            }
         }
 
         // Attempt to autoplay music
-        function attemptAutoplay() {
+        function attemptMusicAutoplay() {
             if (musicInitialized) return;
             
-            // Set a flag to prevent multiple attempts
             musicInitialized = true;
             
             const playPromise = backgroundMusic.play();
@@ -2384,17 +3182,30 @@
                     // Autoplay succeeded
                     isMusicPlaying = true;
                     musicIcon.className = 'fas fa-pause';
-                    console.log("Audio autoplay succeeded with intro");
+                    console.log("Audio autoplay succeeded");
                 }).catch(error => {
                     // Autoplay was prevented
                     console.log("Audio autoplay prevented by browser");
-                    musicInitialized = false; // Reset flag to try again
+                    musicInitialized = false;
                     
-                    // Show a subtle hint to user
-                    setTimeout(() => {
-                        showNotification('انقر في أي مكان للموسيقى الخلفية', 'info');
-                    }, 3000);
+                    // Show hint to user
+                    if (isIOS) {
+                        showNotification('انقري على أيقونة الموسيقى لتشغيلها', 'info');
+                    }
                 });
+            }
+        }
+
+        // Toggle music playback
+        function toggleMusic() {
+            if (!musicInitialized) {
+                attemptMusicAutoplay();
+            } else {
+                if (isMusicPlaying) {
+                    backgroundMusic.pause();
+                } else {
+                    backgroundMusic.play();
+                }
             }
         }
 
@@ -2446,7 +3257,7 @@
         // Video intro functionality
         function initVideoIntro() {
             // Set video duration to 7 seconds (adjust as needed)
-            const videoDuration = 7000; // 7 seconds
+            const videoDuration = 10000; // 7 seconds
             
             // Update progress bar
             let progressInterval = setInterval(() => {
@@ -2471,24 +3282,17 @@
                 hideVideoIntro();
             });
             
-            // Handle video events
+            // Handle video events for all devices
             introVideo.addEventListener('loadeddata', () => {
                 // Video is ready to play
-                introVideo.play().catch(e => {
-                    console.error("Video autoplay failed:", e);
-                    // If autoplay fails, we'll still hide the video after the timeout
-                });
+                // For iOS, we'll wait for user interaction
+                if (!isIOS) {
+                    playVideoWithFallback(introVideo);
+                }
             });
             
             introVideo.addEventListener('ended', () => {
                 hideVideoIntro();
-            });
-            
-            // Try to start audio when video plays
-            introVideo.addEventListener('play', () => {
-                if (!musicInitialized) {
-                    attemptAutoplay();
-                }
             });
         }
 
@@ -2499,10 +3303,12 @@
             // Show main website with a slight delay for smooth transition
             setTimeout(() => {
                 mainWebsite.classList.add('visible');
-                // Start playing the hero video when the main website appears
-                heroVideo.play().catch(e => {
-                    console.error("Hero video autoplay failed:", e);
-                });
+                
+                // Play hero video
+                if (!isIOS) {
+                    playVideoWithFallback(heroVideo);
+                }
+                
                 // Initialize the rest of the website
                 init();
             }, 500);
@@ -2515,16 +3321,126 @@
             renderPerfumes();
             updateCartCount();
             checkCartStatus();
+            initializeMediaForIOS();
             initializeAudioAutoplay();
             initMobileNavigation();
+            initReviews();
+            initProductDetailModal();
         }
 
-        // Render best sellers based on sales data
+        // Initialize product detail modal
+        function initProductDetailModal() {
+            // Close modal when clicking the close button
+            closeProductDetail.addEventListener('click', () => {
+                productDetailModal.classList.remove('active');
+            });
+            
+            // Close modal when clicking outside
+            productDetailModal.addEventListener('click', (e) => {
+                if (e.target === productDetailModal) {
+                    productDetailModal.classList.remove('active');
+                }
+            });
+            
+            // Handle quantity buttons
+            decreaseQuantity.addEventListener('click', () => {
+                const currentValue = parseInt(quantityInput.value);
+                if (currentValue > 1) {
+                    quantityInput.value = currentValue - 1;
+                }
+            });
+            
+            increaseQuantity.addEventListener('click', () => {
+                const currentValue = parseInt(quantityInput.value);
+                if (currentValue < 10) {
+                    quantityInput.value = currentValue + 1;
+                }
+            });
+            
+            // Add to cart from detail modal
+            addToCartDetailBtn.addEventListener('click', () => {
+                if (currentProduct) {
+                    const quantity = parseInt(quantityInput.value);
+                    
+                    // Check if item already exists in cart
+                    const existingItem = cart.find(item => item.id === currentProduct.id);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += quantity;
+                    } else {
+                        cart.push({
+                            id: currentProduct.id,
+                            name: currentProduct.name,
+                            price: currentProduct.price,
+                            quantity: quantity
+                        });
+                    }
+                    
+                    // Update sales data
+                    const perfume = perfumes.find(p => p.id === currentProduct.id);
+                    if (perfume) {
+                        perfume.sales += quantity;
+                        // Re-render best sellers if needed
+                        renderBestSellers();
+                    }
+                    
+                    // Save cart to localStorage
+                    localStorage.setItem('voraxCart', JSON.stringify(cart));
+                    
+                    // Create cart animation
+                    createCartAnimation(addToCartDetailBtn);
+                    
+                    // Update cart count
+                    updateCartCount();
+                    
+                    // Check cart status
+                    checkCartStatus();
+                    
+                    // Close modal
+                    productDetailModal.classList.remove('active');
+                    
+                    // Reset quantity
+                    quantityInput.value = 1;
+                }
+            });
+        }
+
+        // Show product detail modal
+        function showProductDetailModal(productId) {
+            const product = perfumes.find(p => p.id === productId);
+            if (!product) return;
+            
+            currentProduct = product;
+            
+            // Update modal content
+            detailImage.src = product.image;
+            detailImage.alt = product.name;
+            detailName.textContent = product.name;
+            detailPrice.textContent = product.price;
+            detailDescription.textContent = product.description;
+            
+            // Clear and populate features list
+            detailFeatures.innerHTML = '';
+            product.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                detailFeatures.appendChild(li);
+            });
+            
+            // Reset quantity
+            quantityInput.value = 1;
+            
+            // Show modal
+            productDetailModal.classList.add('active');
+        }
+
+        // Render best sellers based on specific products
         function renderBestSellers() {
-            // Sort perfumes by sales (highest first)
-            const sortedPerfumes = [...perfumes].sort((a, b) => b.sales - a.sales);
-            // Take top 3 as best sellers
-            const bestSellers = sortedPerfumes.slice(0, 3);
+            // Specify the product IDs to show in best sellers
+            const bestSellerIds = [2, 4, 5]; // IDs for anaqati2, anaqati4, anaqati5
+            
+            // Get these specific products from the perfumes array
+            const bestSellers = perfumes.filter(perfume => bestSellerIds.includes(perfume.id));
             
             bestSellersGrid.innerHTML = '';
             
@@ -2550,11 +3466,23 @@
                     </div>
                 `;
                 bestSellersGrid.appendChild(bestSellerCard);
+                
+                // Add click event to show product details
+                bestSellerCard.addEventListener('click', (e) => {
+                    // Don't open modal if clicking on the add to cart button
+                    if (!e.target.classList.contains('add-to-cart-btn') && 
+                        !e.target.closest('.add-to-cart-btn')) {
+                        showProductDetailModal(perfume.id);
+                    }
+                });
             });
             
             // Add event listeners to the new buttons
             document.querySelectorAll('.best-sellers-grid .add-to-cart-btn').forEach(button => {
-                button.addEventListener('click', addToCart);
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Prevent the card click event
+                    addToCart(e);
+                });
             });
         }
 
@@ -2567,8 +3495,7 @@
                 perfumeCard.className = 'perfume-card';
                 
                 // Check if this is a best seller
-                const sortedPerfumes = [...perfumes].sort((a, b) => b.sales - a.sales);
-                const bestSellerIds = sortedPerfumes.slice(0, 3).map(p => p.id);
+                const bestSellerIds = [2, 4, 5];
                 const isBestSeller = bestSellerIds.includes(perfume.id);
                 
                 perfumeCard.innerHTML = `
@@ -2590,11 +3517,23 @@
                     </div>
                 `;
                 perfumesGrid.appendChild(perfumeCard);
+                
+                // Add click event to show product details
+                perfumeCard.addEventListener('click', (e) => {
+                    // Don't open modal if clicking on the add to cart button
+                    if (!e.target.classList.contains('add-to-cart-btn') && 
+                        !e.target.closest('.add-to-cart-btn')) {
+                        showProductDetailModal(perfume.id);
+                    }
+                });
             });
             
             // Add event listeners to the new buttons
             document.querySelectorAll('.perfumes-grid .add-to-cart-btn').forEach(button => {
-                button.addEventListener('click', addToCart);
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Prevent the card click event
+                    addToCart(e);
+                });
             });
         }
 
@@ -2919,13 +3858,125 @@
                 }
             });
         }
+
+        // Initialize star rating
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                selectedRating = parseInt(star.getAttribute('data-rating'));
+                updateStarDisplay();
+            });
+            
+            star.addEventListener('mouseenter', () => {
+                const hoverRating = parseInt(star.getAttribute('data-rating'));
+                updateStarDisplay(hoverRating);
+            });
+        });
+
+        starRating.addEventListener('mouseleave', () => {
+            updateStarDisplay();
+        });
+
+        function updateStarDisplay(rating = selectedRating) {
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('far');
+                    star.classList.add('fas', 'active');
+                } else {
+                    star.classList.remove('fas', 'active');
+                    star.classList.add('far');
+                }
+            });
+        }
+
+        // Render reviews
+        function renderReviews() {
+            reviewsGrid.innerHTML = '';
+            
+            reviews.forEach(review => {
+                const reviewCard = document.createElement('div');
+                reviewCard.className = 'review-card';
+                
+                // Create star rating HTML
+                let starsHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= review.rating) {
+                        starsHTML += '<i class="fas fa-star"></i>';
+                    } else {
+                        starsHTML += '<i class="far fa-star"></i>';
+                    }
+                }
+                
+                // Get first letter of name for avatar
+                const initial = review.name.charAt(0).toUpperCase();
+                
+                reviewCard.innerHTML = `
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">${initial}</div>
+                            <div>
+                                <div class="reviewer-name">${review.name}</div>
+                                <div class="review-date">${review.date}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-rating">${starsHTML}</div>
+                    <div class="review-text">${review.text}</div>
+                `;
+                
+                reviewsGrid.appendChild(reviewCard);
+            });
+        }
+
+        // Submit review
+        submitReviewBtn.addEventListener('click', () => {
+            const name = reviewerNameInput.value.trim();
+            const text = reviewTextInput.value.trim();
+            
+            if (!name || !text || selectedRating === 0) {
+                showNotification('يرجى ملء جميع الحقول وتقديم تقييم', 'error');
+                return;
+            }
+            
+            // Create new review
+            const newReview = {
+                id: Date.now(),
+                name: name,
+                rating: selectedRating,
+                date: new Date().toLocaleDateString('ar-MA'),
+                text: text
+            };
+            
+            // Add to reviews array
+            reviews.unshift(newReview);
+            
+            // Save to localStorage
+            localStorage.setItem('voraxReviews', JSON.stringify(reviews));
+            
+            // Render reviews
+            renderReviews();
+            
+            // Reset form
+            reviewerNameInput.value = '';
+            reviewTextInput.value = '';
+            selectedRating = 0;
+            updateStarDisplay();
+            
+            // Show success notification
+            showNotification('شكراً لتقييمك! تم نشر رأيك بنجاح.', 'success');
+            
+            // Scroll to reviews
+            document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Initialize reviews on page load
+        function initReviews() {
+            renderReviews();
+        }
       
         // Initialize the page when DOM is loaded
         document.addEventListener('DOMContentLoaded', () => {
             // Initialize video intro first
             initVideoIntro();
-            // Initialize audio immediately with intro
-            initializeAudioAutoplay();
         });
     </script>
 </body>
